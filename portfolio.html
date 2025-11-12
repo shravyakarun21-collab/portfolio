@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shravya Portfolio</title>
+<style>
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fefefe;
+  color: #1f2c3a;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #1f2c3a;
+  color: #fff;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+header h2 { margin: 0; font-size: 1.8em; }
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+nav a:hover { color: #ff6b6b; }
+
+/* Home Section - split layout */
+#home {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff6b6b 0%, #f0f4f8 100%);
+  color: #fff;
+  text-align: left;
+  padding: 120px 50px 50px;
+}
+#home div {
+  max-width: 500px;
+}
+#home h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+#home p {
+  font-size: 1.2em;
+  margin-bottom: 25px;
+}
+#home img {
+  width: 250px;
+  border-radius: 20px;
+  border: 5px solid #fff;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+#home img:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+.btn {
+  display: inline-block;
+  background: #fff;
+  color: #ff6b6b;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn:hover { background: #ffe6e6; transform: translateY(-3px); }
+
+/* Section Titles */
+section h2 {
+  text-align: center;
+  font-size: 2.2em;
+  margin-bottom: 25px;
+  color: #1f2c3a;
+  position: relative;
+}
+section h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #ff6b6b;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* About Section - diagonal color block */
+#about {
+  background: linear-gradient(135deg, #fefefe 50%, #ff6b6b 50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 120px 50px;
+  color: #1f2c3a;
+}
+#about div {
+  max-width: 500px;
+  text-align: center;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 25px;
+}
+.skill {
+  background: #fff;
+  color: #ff6b6b;
+  padding: 15px 25px;
+  border-radius: 20px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.skill:hover { transform: translateY(-5px); }
+
+/* Projects Section - card grid */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 80px 50px;
+}
+.project {
+  background: #ff6b6b;
+  color: #fff;
+  padding: 25px;
+  border-radius: 25px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.project:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
+
+/* Achievements Section - vertical cards */
+.achievements {
+  padding: 80px 50px;
+}
+.achievements .card {
+  background: #fff;
+  margin: 20px auto;
+  padding: 25px;
+  max-width: 600px;
+  border-left: 15px solid #ff6b6b;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.achievements .card:hover { transform: translateX(5px); }
+
+/* Contact Section */
+#contact {
+  background: #1f2c3a;
+  color: #fff;
+  padding: 80px 50px;
+  text-align: center;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  margin: 0 auto;
+  gap: 15px;
+}
+input, textarea {
+  padding: 16px;
+  border-radius: 15px;
+  border: none;
+}
+button {
+  background: #ff6b6b;
+  color: #fff;
+  padding: 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+button:hover { transform: translateY(-3px); }
+.contact-links {
+  margin-top: 20px;
+}
+.contact-links a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.contact-links a:hover { color: #ffe6e6; }
+
+/* Footer */
+footer {
+  background: #1f2c3a;
+  color: #fff;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #home { flex-direction: column; text-align: center; }
+  #home img { margin-top: 30px; }
+  #about { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Shravya</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home">
+  <div>
+    <h1>Hello, I'm Shravya</h1>
+    <p>Passionate about coding, building modern websites, and problem solving.</p>
+    <a href="#projects" class="btn">See My Work</a>
+  </div>
+  <img src="profile.jpg" alt="Shravya">
+</section>
+
+<section id="about">
+  <div>
+    <h2>About Me</h2>
+    <p>I love learning new technologies and creating projects that make a difference.</p>
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">Java</div>
+      <div class="skill">Python</div>
+      <div class="skill">C</div>
+      <div class="skill">Problem Solving</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <h3>Portfolio Website</h3>
+      <p>Built using HTML, CSS & JS with a modern responsive design.</p>
+    </div>
+    <div class="project">
+      <h3>Java Calculator</h3>
+      <p>A simple calculator project using Java.</p>
+    </div>
+    <div class="project">
+      <h3>Student DB System</h3>
+      <p>Database project to manage student information.</p>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <h2>Achievements</h2>
+  <div class="achievements">
+    <div class="card">
+      <h3>Best Student Award</h3>
+      <p>Recognized for top academic performance in 2024.</p>
+    </div>
+    <div class="card">
+      <h3>Hackathon Winner</h3>
+      <p>1st place in coding hackathon among 50+ participants.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  
+  <div class="contact-details">
+    <p><strong>Name:</strong> Shravya</p>
+    <p><strong>Email:</strong> shravya@gmail.com</p>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2025 Shravya | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
